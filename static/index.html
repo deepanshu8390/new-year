@@ -129,7 +129,7 @@ body:not(.locked)[data-s=gita] #suraj{opacity:1;transform:none}
 </style></head><body class="locked">
 <div id="decor" aria-hidden="true"><svg id="taare"></svg><div id="suraj"></div><svg id="toran" preserveAspectRatio="none"></svg><div id="kamal"></div></div>
 <section id="login" aria-labelledby="login-h"><svg viewBox="-110 -400 220 410" aria-hidden="true"><use href="#feather" transform="scale(2.3)"/></svg>
-<form id="enter" novalidate><h1 id="login-h">Aapka 2027 yahan khulega</h1><label for="my-name">Aapka naam</label><input id="my-name" maxlength="28" autocomplete="given-name" enterkeyhint="go"><p id="oops" role="alert"></p><button>Andar aao</button></form></section>
+<form id="enter" novalidate><h1 id="login-h">Aapka 2027 yahan khulega</h1><label for="my-name">Aapka naam</label><input id="my-name" maxlength="28" autocomplete="given-name" enterkeyhint="go"><p id="oops" role="alert"></p><button>Andar aao</button><p id="seen" hidden>Aap jo likhoge aur kheloge, wo sab link bhejne wale ko dikhega.</p></form></section>
 <main inert>
 <section id="film" aria-label="Shri Krishna ka New Year message, animated film">
 <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Yamuna kinare mor mukut pehne Shri Krishna">
@@ -213,7 +213,7 @@ Matki phooti: -5</p><div id="phir"><button id="kheli">Chakra uthao</button><butt
 </section>
 <section id="letter"><article id="paper"><h2 id="dear">Dear,</h2><p class="ln">Naya saal aa gaya hai, aur saath laaya hai ek pyaari si wish.</p><p class="ln">2026 ne thakaya zaroor hoga, par aapki smile nahi chheen paaya.</p><p class="ln">Is saal thoda time sirf apne liye rakhna.</p><p class="ln">Chai thandi hone se pehle peena, aur bewajah bhi hans lena.</p><p class="ln">Jo sapne chupchaap sambhal kar rakhe hain, unhe ab udne dena.</p><p class="ln">Kisi aur jaisa banne ki zaroorat nahi, aap jaise ho, badhiya ho.</p><p class="ln">Kabhi mann bhaari ho, toh yaad rakhna, Kanha hamesha saath hain.</p><p class="ln">Ghar mein sab swasth rahein, aur har raasta aasaan ho.</p><p class="ln">Photos zyada lena, tension kam lena, aur dil khol kar jeena.</p><p class="ln">Naya saal aapko utni hi khushi de, jitni aap sabko dete ho.</p><p class="end">Happy New Year 2027!</p><p class="by" id="from"></p><svg viewBox="-100 -100 200 112" aria-hidden="true"><use href="#lotus"/></svg></article>
 <div id="names"><label class="tick" for="with-luck"><input type="checkbox" id="with-luck" checked>Print mein matki ki predictions bhi aayein</label><button id="pdf" hidden>Chitthi ki PDF lo</button></div><p id="note" role="status"></p></section>
-<section id="reply" hidden><h2>Ab aapki baari</h2><p>Jisne ye bheja, uske liye do line likho. Saath mein aapka 2027 card bhi jayega. "Bhej do" dabana mat bhoolna!</p><textarea id="say" rows="3" maxlength="300" placeholder="Jaise: Same to you! Party kab hai?" aria-label="Aapka jawab"></textarea><fieldset id="mera" hidden><legend>Mera 2027 card</legend><div id="lines"></div></fieldset><button id="send">Bhej do</button><p id="sent" role="status"></p></section>
+<section id="reply" hidden><h2>Ab aapki baari</h2><p>Jisne ye link bheja, uske liye do line likho. Zaroori nahi.</p><textarea id="say" rows="3" maxlength="300" placeholder="Jaise: Same to you! Party kab hai?" aria-label="Aapka jawab"></textarea><button id="send">Jawab bhejo</button><p id="sent" role="status"></p></section>
 <section id="wish"><button id="bomb"><svg viewBox="0 0 220 220" aria-hidden="true"><path d="M126 62Q134 22 172 30" fill="none" stroke="#ffe9b8" stroke-width="7" stroke-linecap="round"/><g class="fire"><path d="M176 2l7 18 19-5-11 16 15 13-20 1-4 20-11-17-18 8 7-19-16-11 20-3z" fill="#ffc52e"/><circle cx="176" cy="31" r="8" fill="#fff"/></g><circle cx="108" cy="132" r="76" fill="#1f7a4d"/><path d="M108 56A76 76 0 0 1 108 208A104 104 0 0 0 108 56Z" fill="#125a3a"/><path d="M40 98Q108 140 178 102M33 134Q108 176 183 134M48 178Q108 200 168 178M66 70Q100 130 80 202M146 68Q120 130 140 201" fill="none" stroke="#e8c56a" stroke-width="7" stroke-linecap="round"/><rect x="92" y="46" width="42" height="22" rx="6" fill="#e8c56a"/></svg>Ek aur phodo!</button><h2>Happy New Year 2027!</h2><p>2026 ka bojh yahin chhod do. Naye saal mein ghar mein sukh, dil mein sukoon aur life mein full dhamaka rahe.</p><button id="again">Shuru se dekho</button><p>Jai Shri Krishna</p></section>
 </main><nav id="nav" aria-label="Kahani"><button id="back" class="soft">Peeche</button><div id="dots" aria-hidden="true"></div><button id="pdf2" class="soft">PDF</button><button id="next"></button></nav><canvas id="sky" aria-hidden="true"></canvas>
 <script>
@@ -324,14 +324,14 @@ function frame(n){if(!on)return;const dt=Math.max(0,Math.min(.1,(n-last)/1000));
   show();talking=line>=0&&(speaking||(!said&&t<lerp(LINES[line][0],LINES[line][1],.75)));
   if(t>=END){t=END;if(played>END*.8)filmNote(true);stop();$('cap').textContent='Ab chakra aapke haath mein.';$('go').hidden=false;$('toggle').textContent='Phir se'}
   render(t,w);$('seek').value=t;if(on)raf=requestAnimationFrame(frame)}
-let played=0;const filmNote=done=>{const s=Math.min(44,Math.round(played));if(s>(mine.film?.seconds??0)||done){mine.film={seconds:done?44:s,finished:!!(done||mine.film?.finished)};keep()}};addEventListener('pagehide',()=>filmNote());
+let played=0,filmTop=0;const filmNote=done=>{const s=Math.min(44,Math.round(played));if(done||s>filmTop){filmTop=done?44:s;report({film:{seconds:filmTop,finished:!!done}})}};addEventListener('pagehide',()=>filmNote());
 function play(){if(t>=END){t=0}if(t<.1)played=0;line=-1;$('intro').hidden=true;$('go').hidden=true;$('play').hidden=false;on=true;last=performance.now();$('toggle').textContent='Pause';musicOn();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 function stop(){filmNote();if(t<END){timers.forEach(clearTimeout);timers=[]}on=false;talking=false;hush();clearInterval(timer);if(master)master.gain.setTargetAtTime(0,ac.currentTime,.4);$('toggle').textContent='Play'}
 $('fuse').onclick=()=>$('start').click();$('fuse').prepend($('bomb').querySelector('svg').cloneNode(true));
 function stone(){const w=$('my-load').value.trim().toUpperCase()||'2026';for(const e of document.querySelectorAll('#old text')){e.textContent=w;e.setAttribute('font-size',225);const n=e.getComputedTextLength();if(n>440)e.setAttribute('font-size',225*440/n)}}
 $('my-name').oninput=()=>{const n=$('my-name').value.trim();fill();$('hook').textContent=n?n+', ye dhamaka aapke liye!':'2027 ko dhamake se kholein?'};
 $('my-load').onkeydown=e=>{if(e.key==='Enter')$('start').click()};
-$('start').onclick=()=>{stone();const b=$('fuse');if(b.className)return;const own=$('my-load').value.trim();if(own){mine.tension=own;keep()}b.className='lit';try{ac??=new AudioContext();ac.resume()}catch{}
+$('start').onclick=()=>{stone();const b=$('fuse');if(b.className)return;const own=$('my-load').value.trim();if(own)report({tension:own});b.className='lit';try{ac??=new AudioContext();ac.resume()}catch{}
   if(ac)loadVoice().catch(()=>{});
   [3,2,1].forEach((n,i)=>setTimeout(()=>{$('count').textContent=n;if(!calm)$('count').animate([{transform:'scale(1.5)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:260});bang(.25)},i*650));
   setTimeout(()=>{$('count').textContent='';const q=b.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;flash(1);shake(26);burst(x,y,220,true,1);burst(x,y,130,false,1);b.className='';t=0;play();$('toggle').focus({preventScroll:true})},1950)};
@@ -339,19 +339,12 @@ $('start').onclick=()=>{stone();const b=$('fuse');if(b.className)return;const ow
 /* the pot: 3 of 15 */
 const LUCK=['Purani jeans ki jeb se 500 ka note niklega.','Monday bhi thoda achha lagne lagega.','Group mein sabse zyada memes aap bhejoge.','Alarm se pehle uthoge. Poore do din.','Gym jaoge. Kam se kam photo khinchne.','Momos ke saath extra chutney, bina maange.','Jo kaam mahino se atka hai, wo achanak ban jaayega.','Ghar wale pehli baar bolenge: "Sahi kiya!"','Ek naya hunar seekhoge aur sabko chaunka doge.','Phone kam, neend zyada. Chehra khud chamkega.','Account mein paisa aayega, aur tikega bhi.','Purana dost call karega, ghanton hansoge.','Aapka "bas 5 minute" sach mein 5 minute hoga.','Har shaadi mein sabse pehle khaane par aap miloge.','Kanha ka special aashirwad: jo dil se maanga hai, uska raasta khulega.'],RARE=14;
 let luck=[];const online=!!window.NY_ONLINE;
-/* the visitor's own card: kept on this device until they press "Bhej do" */
-let mine={};const fresh=()=>({tension:'',film:null,tries:[],picks:null});mine=fresh();
-const mineKey=()=>'ny-card-'+$('my-name').value.trim().toLowerCase(),keep=()=>{try{localStorage.setItem(mineKey(),JSON.stringify(mine))}catch{}};
-function mineBack(){mine=fresh();try{Object.assign(mine,JSON.parse(localStorage.getItem(mineKey())))}catch{}}
-function card(){const L=[];if(mine.film)L.push(['film','Film',mine.film.finished?'Poori dekhi':mine.film.seconds+' second dekhi']);
-  if(mine.tries.length)L.push(['tries','Chakra game','Score '+mine.tries.map(x=>x.score).join(', ')]);
-  if(mine.picks)L.push(['picks','Matki',mine.picks.map(k=>LUCK[k]).join(' ')]);if(mine.tension)L.push(['tension','2026 ki tension',mine.tension]);
-  $('mera').hidden=!L.length;$('lines').replaceChildren(...L.map(([k,a,b])=>{const l=document.createElement('label'),i=document.createElement('input'),d=document.createElement('span'),h=document.createElement('b');i.type='checkbox';i.checked=true;i.value=k;h.textContent=a;d.append(h,b);l.append(i,d);return l}))}
-if(online){
-  $('send').onclick=async()=>{const x=$('say').value.trim(),on1=[...$('lines').querySelectorAll('input:checked')].map(e=>e.value);if(!x&&!on1.length){$('sent').textContent='Pehle kuch likho.';$('say').focus();return}$('send').disabled=true;
-    const out={name:$('my-name').value.trim(),text:x};for(const k of on1)out[k]=mine[k];
-    try{const q0=await fetch('api/card',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(out)});if(!q0.ok)throw q0;for(const k of on1)mine[k]=fresh()[k];keep();card();$('say').value='';$('sent').textContent='Pahunch gaya!';setTimeout(()=>{if(!$('reply').hidden)$('next').click()},1800);const q=$('send').getBoundingClientRect();burst(q.left+q.width/2,q.top,130,true,.6)}
-    catch{$('sent').textContent='Nahi gaya. Ek baar phir bhejo.'}$('send').disabled=false}}
+if(online)$("seen").hidden=false;
+/* auto-record each step on the server; the login screen tells the visitor this happens */
+function report(d){if(online)fetch('api/card',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({name:$('my-name').value.trim(),...d})}).catch(()=>{})}
+if(online)$('send').onclick=async()=>{const x=$('say').value.trim();if(!x){$('sent').textContent='Pehle do line likho.';$('say').focus();return}$('send').disabled=true;
+  try{const q0=await fetch('api/card',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('my-name').value.trim(),text:x})});if(!q0.ok)throw 0;$('say').value='';$('sent').textContent='Pahunch gaya!';const b=$('send').getBoundingClientRect();burst(b.left+b.width/2,b.top,130,true,.6);setTimeout(()=>{if(!$('reply').hidden)$('next').click()},1800)}
+  catch{$('sent').textContent='Nahi gaya. Ek baar phir bhejo.'}$('send').disabled=false};
 const draw=()=>{const a=[...Array(14).keys()];for(let i=13;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}const p=a.slice(0,3);if(Math.random()<1/8)p[2]=RARE;return p};
 function deal(){$('cards').replaceChildren(...luck.map((k,i)=>{const d=document.createElement('div');d.textContent=LUCK[k];d.insertAdjacentHTML('afterbegin','<svg viewBox="-92 -94 184 98" aria-hidden="true"><use href="#lotus"/></svg>');const m=[];if(k===RARE){d.className='rare';m.push('Rare! 8 mein se 1 matki mein nikalta hai')}
   if(m.length){const q=document.createElement('small');q.textContent=m.join('. ');d.append(q)}return d}))}
@@ -359,7 +352,7 @@ $('pot').onclick=()=>{const b=$('pot');if(b.className)return;try{ac??=new AudioC
   setTimeout(()=>{const q=b.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height*.55;b.className='gone';$('potsay').textContent='Ye rahi aapki 2027';luck=draw();try{localStorage.setItem(potKey(),JSON.stringify(luck))}catch{}deal();burst(x,y,170,true,.9);burst(x,y,70,false,0);
     if(luck.includes(RARE))[.2,.8,.5].forEach((a,i)=>setTimeout(()=>burst(innerWidth*a,innerHeight*.25),400+i*350));
     
-    mine.picks=luck;keep();},700)};
+    report({picks:luck});},700)};
 /* one pot per person: coming back shows the same three */
 const potKey=()=>'ny-matki-'+$('my-name').value.trim().toLowerCase();
 function potBack(){let k=null;try{k=JSON.parse(localStorage.getItem(potKey()))}catch{}const ok=Array.isArray(k)&&k.length===3&&k.every(i=>LUCK[i]);luck=ok?k:[];
@@ -475,7 +468,7 @@ function loop(n){if(!run)return;if($('khel').hidden){over(true);return}const dt=
   for(const b of bitsG){b.age+=dt;b.vy+=H*1.4*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt}bitsG=bitsG.filter(b=>b.age<.9);floats.forEach(f=>f.age+=dt);floats=floats.filter(f=>f.age<.9);trail=trail.filter(q=>now-q.at<.22);
   if(left<=0)return over();scene();requestAnimationFrame(loop)}
 function over(quit){run=false;ring.className='';document.body.classList.remove('playing');items=[];bitsG=[];floats=[];keys={};scene();$('board').hidden=false;if(quit)return;
-  mine.tries=[...mine.tries,{score,cuts,broke,at:Date.now()/1000|0}].slice(-100);keep();
+  report({tries:[{score,cuts,broke}]});
   const rec=score>best;if(rec){best=score;try{localStorage.setItem('ny-best',best)}catch{}}
   $('jeet').textContent=score>=60?'Sudarshan Chakra Master!':score>=35?'2027 aapse darega!':score>=15?'Mast khela!':'Warm-up ho gaya!';
   $('hisab').textContent=`Score ${score}${rec?', naya record!':`. Record ${best}`}\n${cuts} tension khatam, ${broke?broke+' matki phooti':'ek bhi matki nahi phooti'}`;$('kheli').textContent='Phir se khelo';$('kheli').className='soft';$('agla').hidden=false;
@@ -499,12 +492,12 @@ const toran=()=>{const W=innerWidth,n=Math.max(3,Math.round(W/190)),w=W/n,H=100;
   $('toran').innerHTML=o};toran();addEventListener('resize',toran);
 for(let i=0;i<14;i++){const e=document.createElement('i');e.className='pankhudi';e.style.cssText=`left:${rn(-6,98)}%;background:${['#ff9dbb','#ffc7d6','#ffb05c','#f27fa8'][i%4]};animation-duration:${rn(9,17)}s;animation-delay:${-rn(0,17)}s;scale:${rn(.6,1.1)}`;$('decor').append(e)}}
 /* the story: one section on screen, "Aage" goes on, the phone's back button goes back */
-const STEPS=[['film','Film'],['khel','Chakra game'],['matki','Matki phodo'],...(online?[['reply','Mera 2027 card']]:[]),['gita','Kanha ka vaada'],['letter','Aapki chitthi'],['wish','Aakhri dhamaka']];
+const STEPS=[['film','Film'],['khel','Chakra game'],['matki','Matki phodo'],...(online?[['reply','Jawab']]:[]),['gita','Kanha ka vaada'],['letter','Aapki chitthi'],['wish','Aakhri dhamaka']];
 let at2=0;$('dots').innerHTML='<i></i>'.repeat(STEPS.length);
 function step2(k,push=true){k=Math.max(0,Math.min(STEPS.length-1,k));if(on)stop();if(k!==at2)bits=[];at2=k;
   document.querySelectorAll('main>section').forEach(e=>{e.hidden=e.id!==STEPS[k][0];e.classList.remove('come')});const e=$(STEPS[k][0]);if(k)e.classList.add('come');
-  document.body.dataset.s=STEPS[k][0];if(e.id==='reply'){card();$('sent').textContent=''}document.querySelector('main').className=k?'':'film';[...$('dots').children].forEach((d,i)=>d.className=i<=k?'done':'');
-  const n=STEPS[k+1];$('next').hidden=!n;if(n)$('next').textContent=e.id==='reply'?'Bina bheje aage':'Aage: '+n[1];$('next').className=e.id==='reply'?'soft':'';scrollTo(0,0);const f=e.id==='letter'&&!$('pdf').hidden;$('pdf2').hidden=!f;$('nav').className=f?'pdf':'';
+  document.body.dataset.s=STEPS[k][0];if(e.id==='reply')$('sent').textContent='';document.querySelector('main').className=k?'':'film';[...$('dots').children].forEach((d,i)=>d.className=i<=k?'done':'');
+  const n=STEPS[k+1];$('next').hidden=!n;if(n)$('next').textContent='Aage: '+n[1];scrollTo(0,0);const f=e.id==='letter'&&!$('pdf').hidden;$('pdf2').hidden=!f;$('nav').className=f?'pdf':'';
   if(push)try{history.pushState({k},'')}catch{}
   if(e.id==='wish')setTimeout(()=>{if(!e.hidden)$('bomb').click()},500)}
 $('pdf2').onclick=()=>$('pdf').click();
@@ -514,7 +507,7 @@ step2(0,false);
 /* login: only a name */
 $('enter').onsubmit=e=>{e.preventDefault();const n=$('my-name').value.trim().replace(/\s+/g,' ');if(!/\p{L}/u.test(n)){$('oops').textContent='Pehle apna naam likho.';$('my-name').focus();return}
   $('my-name').value=n;$('my-name').oninput();try{localStorage.setItem('ny-name',n)}catch{}
-  mineBack();
+  report({});
   potBack();$('login').hidden=true;document.body.classList.remove('locked');document.querySelector('main').inert=false;step2(0,false);$('my-load').focus({preventScroll:true})};
 try{const n=localStorage.getItem('ny-name');if(n){$('my-name').value=n;$('my-name').oninput()}}catch{}
 /* personal link: last, because it uses everything above */

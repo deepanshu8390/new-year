@@ -33,7 +33,7 @@ class People:
     def card(self, name, tension="", film=None, tries=(), picks=None, text="", at=None, cards=1):
         at = at or int(time.time())
         tries = [{**t, "at": t.get("at") or at} for t in tries]
-        inc, top, push = {"cards": cards}, {}, {}
+        inc, top, push = {}, {}, {}
         if tension:
             push["tensions"] = [{"text": tension, "at": at}]
         if film:
