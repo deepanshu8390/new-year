@@ -83,7 +83,8 @@ class Invite(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 def page():
     html = (HERE / "static" / "index.html").read_text("utf-8")
-    return html.replace("<head>", "<head><script>window.NY_ONLINE=true</script>", 1)
+    html = html.replace("<head>", "<head><script>window.NY_ONLINE=true</script>", 1)
+    return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/healthz")
