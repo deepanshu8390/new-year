@@ -82,14 +82,26 @@ footer{padding:22px 20px;text-align:center;font-size:15px}
 #login label{display:block;font-weight:600;margin:26px 0 6px}#login input{display:block;width:100%;height:56px;padding:0 16px;border:2px solid #ffc52e;border-radius:10px;background:#fff6e0;color:#3a1c00;font:20px Mukta,sans-serif}
 #login button{margin-top:14px;width:100%;min-height:56px;border-radius:10px;font-size:20px}#login p{margin:12px 0 0;font-size:16px}#login #oops{color:#ffc52e;font-weight:600;min-height:1.6em;margin-top:6px}
 body.locked{overflow:hidden}
+:root{--nav:78px}
 /* one screen at a time */
-main>section{min-height:calc(100svh - 78px)}#khel,#matki,#reply,#wish{display:flex;flex-direction:column;justify-content:center;align-items:center}#khel #ring,#cards,#say{width:100%}main{padding-bottom:78px}main.film{padding:0}main #film{height:100svh;max-height:none}
-#nav{position:fixed;inset:auto 0 0;height:78px;z-index:7;display:flex;align-items:center;gap:14px;padding:0 max(5vw,14px);background:#042a32}main.film~#nav,.playing #nav{display:none}
+main>section{min-height:calc(100svh - var(--nav))}#khel,#matki,#reply,#wish{display:flex;flex-direction:column;justify-content:center;align-items:center}#khel #ring,#cards,#say{width:100%}main{padding-bottom:var(--nav)}main.film{padding:0}main #film{height:100svh;min-height:0;max-height:none}
+#nav{position:fixed;inset:auto 0 0;height:var(--nav);z-index:7;display:flex;align-items:center;gap:14px;padding:0 max(5vw,14px);background:#042a32}main.film~#nav,.playing #nav{display:none}
 #dots{flex:1;display:flex;gap:5px;max-width:420px;margin:auto}#dots i{flex:1;height:5px;border-radius:3px;background:#ffffff3d}#dots i.done{background:#ffc52e}#next{min-height:52px;border-radius:26px}
 #pot.gone svg{display:none}
 @media(max-width:640px){#dots{visibility:hidden}main>#letter{padding:16px}#paper{padding:20px 18px 84px;box-shadow:none}#paper p{font-size:16px;line-height:1.4;margin-bottom:7px}#paper h2+p{margin-top:8px}#paper .end{font-size:22px;margin-top:10px}#paper svg{width:130px}#nav button{padding:0 16px;font-size:16px}#nav.pdf #dots{display:none}#nav.pdf{justify-content:space-between;gap:8px}}
 .come{animation:come .5s ease-out}@keyframes come{from{opacity:0;transform:translateY(26px)}}@media(prefers-reduced-motion:reduce){.come{animation:none}}
 @media(max-width:700px){#login{grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;text-align:center}#login svg{height:30svh}#login form{margin:auto}}
+/* small and sideways phones */
+@media(max-width:640px){#cards .shut{display:none}}
+@media(max-height:640px){:root{--nav:64px}main>section:not(#film):not(#letter){padding-top:14px;padding-bottom:14px}#login{padding-top:12px;padding-bottom:12px}#login svg{height:22svh}#login label{margin-top:10px}
+#cap{min-height:1.4em;font-size:22px}#go{margin-bottom:6px}#pot{width:34svh;margin-bottom:8px;font-size:17px}#cards{gap:8px;margin-bottom:10px}#cards div{min-height:70px;padding:10px 14px;font-size:17px}
+#khel>p{margin-bottom:10px;font-size:15px;line-height:1.4}#khel h2,#matki h2,#wish h2,#reply h2{font-size:27px}#khel #ring{height:calc(100svh - 230px);min-height:0}#board{gap:6px;padding:10px}#board b{font-size:26px}#board p{font-size:15px;line-height:1.4}#phir button{min-height:46px;font-size:17px}
+#gita{gap:10px}#gita svg{height:20svh}#gita .verse{font-size:21px;line-height:1.35}#gita p{margin-top:8px;font-size:16px;line-height:1.45}#bomb{width:26svh;font-size:16px}#wish p{margin:8px auto 12px;font-size:16px;line-height:1.45}}
+@media(max-height:480px){:root{--nav:56px}#nav button{min-height:42px;font-size:15px}#login svg{height:70svh}#login h1{font-size:28px}#login input,#login button{height:46px;min-height:46px}#login p{margin-top:6px;font-size:14px;line-height:1.35}
+#low{padding-bottom:8px}#intro p{margin:0 0 4px;font-size:15px;line-height:1.35}#hook{font-size:26px}#fuse{width:22svh}#ask{margin-bottom:6px}#ask input{height:42px}#start{min-height:44px;font-size:18px}#told{margin:2px 0 0!important}
+#khel h2,#khel>p{display:none}#khel #ring{height:calc(100svh - 84px)}.playing #khel #ring{height:calc(100svh - 28px)}#matki h2,#wish h2,#reply h2{font-size:23px}#matki>p{margin-top:0;font-size:15px}#cards .shut{display:none}#cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gita{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);text-align:left}#gita svg{height:60svh}#gita .verse{font-size:19px}#say{height:74px}#reply p{margin:2px auto 8px}#wish p{margin:4px auto 6px;font-size:15px}#bomb{width:22svh}}
+@media(max-width:350px){#nav{gap:6px;padding:0 10px}#nav button{padding:0 11px;font-size:14px}}
 </style></head><body class="locked">
 <section id="login" aria-labelledby="login-h"><svg viewBox="-110 -400 220 410" aria-hidden="true"><use href="#feather" transform="scale(2.3)"/></svg>
 <form id="enter" novalidate><h1 id="login-h">Aapka 2027 yahan khulega</h1><label for="my-name">Aapka naam</label><input id="my-name" maxlength="28" autocomplete="given-name" enterkeyhint="go"><p id="oops" role="alert"></p><button>Andar aao</button><p id="seen" hidden>Aap aaye, game ka score aur matki se kya nikla, ye bhejne wale ko pata chal jayega.</p></form></section>
