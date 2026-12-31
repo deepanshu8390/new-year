@@ -1,12 +1,12 @@
 """Happy New Year 2027: the greeting page, plus an admin screen for the names."""
-import csv, io, os, pathlib, secrets, time
+import os, pathlib, secrets
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 
-from store import KINDS, connect
+from store import connect
 
 HERE = pathlib.Path(__file__).parent
 USER = os.environ.get("ADMIN_USER", "admin")
@@ -14,7 +14,7 @@ PASSWORD = os.environ.get("ADMIN_PASSWORD")
 if not PASSWORD:
     PASSWORD = secrets.token_urlsafe(9)
     print(f"\n  Admin login -> user: {USER}  password: {PASSWORD}\n", flush=True)
-CARDS, MAX_ROWS = 15, 20000
+CARDS, MAX_PEOPLE = 15, 20000
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 basic = HTTPBasic()
@@ -41,22 +41,39 @@ def clean(name: str) -> str:
     return " ".join("".join(ch for ch in name if ch.isprintable()).split())[:28]
 
 
-class Matki(BaseModel):
-    name: str = Field("", max_length=60)
-    picks: list[int] = Field(min_length=3, max_length=3)
+def person(who) -> str:
+    """The cleaned name; refuses names without a letter, and new people once the store is full."""
+    name = clean(who.name)
+    if not any(ch.isalpha() for ch in name):
+        raise HTTPException(422)
+    if store.count() >= MAX_PEOPLE:
+        raise HTTPException(503)
+    return name
 
 
-class Login(BaseModel):
-    name: str = Field(min_length=1, max_length=60)
+def words(text: str) -> str:
+    return "".join(ch for ch in text if ch.isprintable() or ch == "\n").strip()
 
 
-class Score(Login):
+class Film(BaseModel):
+    finished: bool = False
+    seconds: int = Field(0, ge=0, le=60)
+
+
+class Try(BaseModel):
     score: int = Field(ge=0, le=500)
+    cuts: int = Field(0, ge=0, le=500)
+    broke: int = Field(0, ge=0, le=500)
+    at: int = Field(0, ge=0, le=4102444800)
 
 
-class Reply(BaseModel):
-    name: str = Field("", max_length=60)
-    text: str = Field(min_length=1, max_length=300)
+class Card(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    text: str = Field("", max_length=300)
+    tension: str = Field("", max_length=40)
+    film: Film | None = None
+    tries: list[Try] = Field([], max_length=100)
+    picks: list[int] | None = Field(None, min_length=3, max_length=3)
 
 
 class Invite(BaseModel):
@@ -74,43 +91,12 @@ def healthz():
     return {"ok": True}
 
 
-@app.post("/api/login")
-def login(who: Login):
-    name = clean(who.name)
-    if not any(ch.isalpha() for ch in name):
+@app.post("/api/card")
+def card(c: Card):
+    """Everything about one person, sent when they press "Bhej do"."""
+    if c.picks and (len(set(c.picks)) != 3 or not all(0 <= n < CARDS for n in c.picks)):
         raise HTTPException(422)
-    if store.count("login") < MAX_ROWS:
-        store.login(name)
-    return {"ok": True}
-
-
-@app.post("/api/score")
-def score(s: Score):
-    name = clean(s.name)
-    if not any(ch.isalpha() for ch in name):
-        raise HTTPException(422)
-    if store.count("score") < MAX_ROWS:
-        store.score(name, s.score)
-    return {"ok": True}
-
-
-@app.post("/api/matki")
-def matki(m: Matki):
-    if len(set(m.picks)) != 3 or not all(0 <= p < CARDS for p in m.picks):
-        raise HTTPException(422)
-    if store.count("visit") < MAX_ROWS:
-        store.add("visit", {"name": clean(m.name), "picks": m.picks})
-    return {"ok": True}
-
-
-@app.post("/api/reply")
-def reply(r: Reply):
-    text = "".join(ch for ch in r.text if ch.isprintable() or ch == "\n").strip()
-    if not text:
-        raise HTTPException(422)
-    if store.count("reply") >= MAX_ROWS:
-        raise HTTPException(503)
-    store.add("reply", {"name": clean(r.name), "text": text})
+    store.card(person(c), words(c.tension), c.film and c.film.model_dump(), [t.model_dump() for t in c.tries], c.picks, words(c.text))
     return {"ok": True}
 
 
@@ -121,32 +107,24 @@ def admin_page():
 
 @app.get("/api/admin/data", dependencies=[Depends(admin)])
 def data():
-    return {"logins": sorted(store.all("login"), key=lambda r: -r["at"]), "scores": sorted(store.all("score"), key=lambda r: (-r["score"], r["at"])),
-            "visits": store.all("visit"), "invites": store.all("invite"), "replies": store.all("reply"), "where": store.label}
+    return {"people": store.all(), "where": store.label}
 
 
 @app.post("/api/admin/invites", dependencies=[Depends(admin), Depends(from_admin_page)])
 def add(i: Invite):
     names = [n for n in map(clean, i.names.replace(",", "\n").splitlines()) if n]
     for n in names[:500]:
-        store.add_invite(n)
+        store.invite(n)
     return {"ok": True}
 
 
-@app.delete("/api/admin/{kind}/{row}", dependencies=[Depends(admin), Depends(from_admin_page)])
-def remove(kind: str, row: str):
-    if kind not in KINDS:
-        raise HTTPException(404)
-    store.remove(kind, row)
+@app.delete("/api/admin/person", dependencies=[Depends(admin), Depends(from_admin_page)])
+def remove(id: str):
+    store.remove(id)
     return {"ok": True}
 
 
-@app.get("/api/admin/names.csv", dependencies=[Depends(admin)])
-def export():
-    out = io.StringIO()
-    w = csv.writer(out)
-    w.writerow(["name", "last login", "times"])
-    for r in sorted(store.all("login"), key=lambda r: r["at"]):
-        n = r["name"]
-        w.writerow(["'" + n if n[:1] in "=+-@" else n, time.strftime("%Y-%m-%d %H:%M", time.localtime(r["at"])), r["times"]])
-    return Response("\ufeff" + out.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=names.csv"})
+@app.delete("/api/admin/invites", dependencies=[Depends(admin), Depends(from_admin_page)])
+def uninvite(id: str):
+    store.uninvite(id)
+    return {"ok": True}

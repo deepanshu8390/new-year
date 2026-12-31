@@ -4,3 +4,4 @@ render.env
 *.db
 __pycache__/
 *.log
+backups/
