@@ -1,0 +1,6 @@
+.env
+render.env
+.venv/
+*.db
+__pycache__/
+*.log

@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="hi-Latn"><head><meta charset="utf-8"><title>New Year admin</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#0b2f36;font:16px/1.5 Mukta,system-ui,sans-serif;color-scheme:light}
+header{background:#0a666e;color:#fff;padding:24px max(4vw,16px)}h1{margin:0 0 14px;font-size:32px}#sum{display:flex;flex-wrap:wrap;gap:12px 44px}#sum b{display:block;font-size:40px;line-height:1.1;color:#ffc52e}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;padding:28px max(4vw,16px)}h2{margin:0 0 12px;font-size:22px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}input,textarea{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:2px solid #0a666e;border-radius:8px;background:#fff;color:inherit}.top input{flex:1 1 180px}
+button,.btn{font-family:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#0a666e;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}button.del{background:none;color:#b3264c;padding:0 8px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #cfe0e0;padding:10px 0}.row div{flex:1;overflow-wrap:anywhere}.row small{display:block;color:#4b6a6f;font-size:14px}:focus-visible{outline:3px solid #ffc52e}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}header p{margin:12px 0 0;overflow-wrap:anywhere}#err{font-weight:600;color:#ffc52e}.warn{background:#fff1c4;border-radius:8px;padding:10px 12px}.say{white-space:pre-wrap}section>h2:not(:first-child){margin-top:34px}.acts{display:flex;flex:none!important;gap:6px}@media(max-width:480px){.links .row{flex-wrap:wrap}.links .row>div:first-child{flex:1 0 100%}}#podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#podium li{border-radius:12px;padding:14px 16px;background:#dfe5e8;overflow-wrap:anywhere}#podium li:nth-child(1){background:#ffc52e}#podium li:nth-child(3){background:#eab58c}
+#podium strong{display:block;font-size:44px;line-height:1.1}#podium b{display:block;font-size:19px}#podium small{display:block;font-size:14px}#podium .del{padding:0;color:#7d1230}#podium p{margin:0;grid-column:1/-1}@media(max-width:560px){#podium{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<header><h1>New Year 2027 admin</h1><div id="sum"><span><b id="n2">0</b>logon ne login kiya</span><span><b id="n1">0</b>matki phooti</span><span><b id="n4">0</b>jawab aaye</span><span><b id="n3">0</b>links banaye</span></div><p id="top"></p><p id="err" role="alert"></p></header>
+<main><section><h2>Chakra game ke top 3</h2><ol id="podium"></ol><div id="scores"></div><h2>Jawab</h2><div id="replies"></div><h2>Kaun aaya</h2><div class="top"><input id="find" type="search" placeholder="Naam dhoondo" aria-label="Naam dhoondo"><a class="btn" href="api/admin/names.csv">CSV download</a></div><div id="logins"></div><h2>Matki ke results</h2><div id="visits"></div></section>
+<section><h2>Naam wale links banao</h2><textarea id="new" rows="4" placeholder="Har line mein ek naam" aria-label="Naam"></textarea><p><button id="add">Links banao</button></p><p id="local" class="warn" hidden>Ye links abhi sirf isi computer par khulenge. Site online daalne ke baad yahin se asli links milenge.</p><div id="invites" class="links"></div></section></main>
+<script>
+{
+const $=i=>document.getElementById(i);let D={scores:[],logins:[],visits:[],invites:[],replies:[]},luck=[];
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const base=location.origin+location.pathname.replace(/admin\/?$/,'');
+const send=(u,m,b)=>fetch(base+u,{method:m,headers:{'content-type':'application/json','x-admin':'1'},body:b&&JSON.stringify(b)}).then(r=>{if(!r.ok)throw r});
+const link=n=>base+'#'+encodeURIComponent(n.replace(/ /g,'-'));
+const fail=()=>{$('err').textContent='Server se jawab nahi aaya. Thodi der mein phir koshish hogi.'};
+const key=n=>n.toLowerCase().replace(/-/g,' ').trim(),when=v=>el('small',new Date(v.at*1000).toLocaleString('en-IN'));
+const wish=n=>`${n}, ye sirf aapke liye banaya hai. Awaaz full rakhna!\n${link(n)}`;
+const del=(t,id)=>{const b=el('button','Hatao','del');b.onclick=()=>{if(confirm('Ye entry hata dein?'))send(`api/admin/${t}/${id}`,'DELETE').then(load).catch(fail)};return b};
+function draw(){const q=$('find').value.toLowerCase();$('n1').textContent=D.visits.length;$('n2').textContent=D.logins.length;$('n3').textContent=D.invites.length;$('n4').textContent=D.replies.length;
+ const C=luck.map((_,k)=>D.visits.filter(v=>v.picks.includes(k)).length),M=Math.max(0,...C);$('top').textContent=(M>1?`Sabse zyada nikla: ${luck[C.indexOf(M)]} (${M} baar). `:'')+(D.where?'Data: '+D.where:'');
+ $('replies').replaceChildren(...D.replies.map(v=>{const r=el('div',null,'row'),d=el('div');d.append(el('b',v.name||'Bina naam'),el('div',v.text,'say'),when(v));r.append(d,del('reply',v.id));return r}));if(!D.replies.length)$('replies').append(el('p','Abhi koi jawab nahi aaya.'));
+ const tries=v=>v.plays>1?v.plays+' baar khela':'1 baar khela';
+ $('podium').replaceChildren(...D.scores.slice(0,3).map((v,i)=>{const l=el('li');l.append(el('small','Number '+(i+1)),el('strong',v.score),el('b',v.name),el('small',tries(v)),del('score',v.id));return l}));if(!D.scores.length)$('podium').append(el('p','Abhi kisi ne game poora nahi khela.'));
+ $('scores').replaceChildren(...D.scores.slice(3,50).map((v,i)=>{const r=el('div',null,'row'),d=el('div',`${i+4}. ${v.name}`);d.append(el('small',`Score ${v.score}, ${tries(v)}`));r.append(d,del('score',v.id));return r}));
+ const seen=new Set(D.visits.map(v=>key(v.name))),came=new Set(D.logins.map(v=>key(v.name)));
+ const G=D.logins.filter(v=>v.name.toLowerCase().includes(q)).slice(0,500);
+ $('logins').replaceChildren(...G.map(v=>{const r=el('div',null,'row'),d=el('div',v.name);d.append(when(v),el('small',(v.times>1?v.times+' baar aaye. ':'')+(seen.has(key(v.name))?'Matki phod di':'Matki baaki hai')));r.append(d,del('login',v.id));return r}));
+ if(!G.length)$('logins').append(el('p',q?'Is naam se koi nahi mila.':'Abhi koi nahi aaya.'));
+ const V=D.visits.filter(v=>v.name.toLowerCase().includes(q)).slice(0,500);
+ $('visits').replaceChildren(...V.map(v=>{const r=el('div',null,'row'),d=el('div',v.name||'Bina naam');d.append(when(v),el('small',v.picks.map(k=>luck[k]||'').join(' ')));r.append(d,del('visit',v.id));return r}));
+ if(!V.length)$('visits').append(el('p',q?'Is naam se koi nahi mila.':'Abhi kisi ne matki nahi phodi.'));
+ $('invites').replaceChildren(...D.invites.map(v=>{const r=el('div',null,'row'),d=el('div',v.name),c=el('button','Copy'),a=el('a','WhatsApp','btn'),g=el('div',null,'acts');a.href='https://wa.me/?text='+encodeURIComponent(wish(v.name));a.target='_blank';a.rel='noopener';d.append(el('small',link(v.name)),el('small',seen.has(key(v.name))?'Matki phod di':came.has(key(v.name))?'Login kiya, matki baaki hai':'Abhi link nahi khola'));c.onclick=async()=>{try{await navigator.clipboard.writeText(link(v.name));c.textContent='Copied'}catch{c.textContent='Link select karke copy karo'}};g.append(a,c,del('invite',v.id));r.append(d,g);return r}))}
+const load=()=>fetch(base+'api/admin/data').then(r=>{if(!r.ok)throw r;return r.json()}).then(d=>{D=d;$('err').textContent='';draw()}).catch(fail);
+$('local').hidden=!/^(localhost|127\.|\[::1)/.test(location.hostname);
+$('find').oninput=draw;$('add').onclick=()=>send('api/admin/invites','POST',{names:$('new').value}).then(()=>{$('new').value='';load()}).catch(fail);
+fetch(base).then(r=>r.text()).then(h=>{const m=h.match(/const LUCK=(\[.*?\]),RARE/s);if(m)luck=[...m[1].matchAll(/'([^']*)'/g)].map(x=>x[1]);draw()});
+load();setInterval(load,10000);
+}
+</script></body></html>
